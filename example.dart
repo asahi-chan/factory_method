@@ -1,28 +1,32 @@
-class Truck {
+abstract class Transport {
+  void deliver();
+}
+
+class Truck implements Transport {
   void deliver() {
     print("トラックで配送を開始します。");
   }
 }
 
-class Ship {
+class Ship implements Transport {
   void deliver() {
     print("船で配送を開始します。");
   }
 }
 
-class Drone {
+class Drone implements Transport {
   void deliver() {
     print("ドローンで配送を開始します。");
   }
 }
 
-class Airplain {
+class Airplain implements Transport {
   void deliver() {
     print("飛行機で配送を開始します。");
   }
 }
 
 void main() {
-  Truck t = Truck();
+  Transport t = Truck();
   t.deliver();
 }
