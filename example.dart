@@ -6,7 +6,6 @@ class Truck implements Transport {
   @override
   void deliver() async {
     print("トラックで配送を開始します。");
-    //共通の処理(例)
     await Future.delayed(Duration(seconds: 2));
     print("配送完了");
   }
@@ -16,7 +15,7 @@ class Ship implements Transport {
   @override
   void deliver() async {
     print("船で配送を開始します。");
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(Duration(seconds: 3));
     print("配送完了");
   }
 }
@@ -25,7 +24,7 @@ class Drone implements Transport {
   @override
   void deliver() async {
     print("ドローンで配送を開始します。");
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(Duration(seconds: 1));
     print("配送完了");
   }
 }
@@ -34,7 +33,7 @@ class Airplain implements Transport {
   @override
   void deliver() async {
     print("飛行機で配送を開始します。");
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(Duration(seconds: 4));
     print("配送完了");
   }
 }
