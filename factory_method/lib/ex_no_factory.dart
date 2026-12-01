@@ -1,55 +1,85 @@
 abstract class Transport {
-  void deliver();
+  Future<void> deliver();
+
+  String obtainPermission() {
+    return "keyword";
+  }
 }
 
-class Truck implements Transport {
+class Truck extends Transport {
   @override
-  void deliver() {
+  Future<void> deliver() async {
     print("陸路で配送を開始します。");
+    print("配達中...");
+    await Future.delayed(Duration(seconds: 2));
+    print("配送先に到着しました");
   }
 }
 
-class Ship implements Transport {
+class Ship extends Transport {
   @override
-  void deliver() {
+  Future<void> deliver() async {
     print("海路で配送を開始します。");
+    print("配達中...");
+    await Future.delayed(Duration(seconds: 3));
+    print("配送先に到着しました");
   }
 }
 
-class Airplane implements Transport {
+class Airplane extends Transport {
   @override
-  void deliver() {
+  Future<void> deliver() async {
     print("空路で配送を開始します。");
+    print("配達中...");
+    await Future.delayed(Duration(seconds: 4));
+    print("配送先に到着しました");
   }
 }
 
 class Logistics {
-  void startDelivery(Map destination) {
+  late Transport t;
+  Future<void> startDelivery(Map destination) async {
     print("目的地：${destination["prefecture"]}");
     switch (destination["route"]) {
       case ("road"):
-        Truck truck = Truck();
-        truck.deliver();
+        t = Truck();
+        print("安全確認をしました");
+        await t.deliver();
       case ("sea"):
-        Ship ship = Ship();
-        ship.deliver();
+        t = Ship();
+        print("安全確認をしました");
+        await t.deliver();
       case ("sky"):
-        Airplane airplane = Airplane();
-        airplane.deliver();
+        t = Airplane();
+        print("安全確認をしました");
+        await t.deliver();
       default:
         print("エラー");
+    }
+  }
+
+  void verificate() {
+    if (t.obtainPermission() == "keyword") {
+      print("進入を許可します");
+    } else {
+      print("進入禁止");
     }
   }
 }
 
 class Operator {
-  void orderDelivery(Map destination) {
-    Logistics logistics = Logistics();
-    logistics.startDelivery(destination);
+  late Logistics logistics;
+  Future<void> orderDelivery(Map destination) async {
+    logistics = Logistics();
+    await logistics.startDelivery(destination);
+  }
+
+  void accept() {
+    logistics.verificate();
   }
 }
 
-void main() {
+Future<void> main() async {
   List destinations = [
     {"id": 1, "prefecture": "Nagano", "route": "road"},
     {"id": 2, "prefecture": "Kochi", "route": "sea"},
@@ -62,5 +92,6 @@ void main() {
       destinations.firstWhere((item) => item["id"] == id, orElse: () => {});
 
   Operator operator = Operator();
-  operator.orderDelivery(destination);
+  await operator.orderDelivery(destination);
+  operator.accept();
 }
