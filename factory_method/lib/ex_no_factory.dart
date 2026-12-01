@@ -43,19 +43,15 @@ class Logistics {
     switch (destination["route"]) {
       case ("road"):
         t = Truck();
-        print("安全確認をしました");
-        await t.deliver();
       case ("sea"):
         t = Ship();
-        print("安全確認をしました");
-        await t.deliver();
       case ("sky"):
         t = Airplane();
-        print("安全確認をしました");
-        await t.deliver();
       default:
         print("エラー");
     }
+    print("安全確認をしました");
+    await t.deliver();
   }
 
   void verificate() {

@@ -84,19 +84,17 @@ class Operator {
     switch (destination["route"]) {
       case "road":
         logistics = RoadLogistics();
-        await logistics.startDelivery(destination["prefecture"]);
         break;
       case "sea":
         logistics = SeaLogistics();
-        await logistics.startDelivery(destination["prefecture"]);
         break;
       case "sky":
         logistics = SkyLogistics();
-        await logistics.startDelivery(destination["prefecture"]);
         break;
       default:
         print("Unknown");
     }
+    await logistics.startDelivery(destination["prefecture"]);
   }
 
   void accept() {
