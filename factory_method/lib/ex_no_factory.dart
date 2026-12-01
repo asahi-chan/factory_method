@@ -24,8 +24,9 @@ class Airplane implements Transport {
 }
 
 class Logistics {
-  void startDelivery(String route) {
-    switch (route) {
+  void startDelivery(Map destination) {
+    print("目的地：${destination["prefecture"]}");
+    switch (destination["route"]) {
       case ("road"):
         Truck truck = Truck();
         truck.deliver();
@@ -42,9 +43,9 @@ class Logistics {
 }
 
 class Operator {
-  void orderDelivery(String route) {
+  void orderDelivery(Map destination) {
     Logistics logistics = Logistics();
-    logistics.startDelivery(route);
+    logistics.startDelivery(destination);
   }
 }
 
@@ -57,8 +58,8 @@ void main() {
   ];
 
   int id = 4;
-  String destination = destinations.firstWhere((item) => item["id"] == id,
-      orElse: () => {})["route"] as String;
+  Map destination =
+      destinations.firstWhere((item) => item["id"] == id, orElse: () => {});
 
   Operator operator = Operator();
   operator.orderDelivery(destination);
