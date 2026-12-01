@@ -41,11 +41,11 @@ class Logistics {
   Future<void> startDelivery(Map destination) async {
     print("目的地：${destination["prefecture"]}");
     switch (destination["route"]) {
-      case ("road"):
+      case "road":
         t = Truck();
-      case ("sea"):
+      case "sea":
         t = Ship();
-      case ("sky"):
+      case "sky":
         t = Airplane();
       default:
         print("エラー");

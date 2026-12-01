@@ -84,13 +84,10 @@ class Operator {
     switch (destination["route"]) {
       case "road":
         logistics = RoadLogistics();
-        break;
       case "sea":
         logistics = SeaLogistics();
-        break;
       case "sky":
         logistics = SkyLogistics();
-        break;
       default:
         print("Unknown");
     }
