@@ -1,0 +1,8 @@
+dcm:
+  metrics:
+    coupling-between-object-classes: 5
+    tight-class-cohesion: 0.5
+    weighted-methods-per-class: 20
+    number-of-methods: 10
+    lines-of-code: 50
+    maintainability-index: 0.5

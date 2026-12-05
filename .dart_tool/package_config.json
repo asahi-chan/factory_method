@@ -1,0 +1,16 @@
+{
+  "configVersion": 2,
+  "packages": [
+    {
+      "name": "factory_method",
+      "rootUri": "../",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
+    }
+  ],
+  "generator": "pub",
+  "generatorVersion": "3.12.1",
+  "flutterRoot": "file:///C:/Flutter/flutter",
+  "flutterVersion": "3.44.1",
+  "pubCache": "file:///C:/Users/happy/AppData/Local/Pub/Cache"
+}

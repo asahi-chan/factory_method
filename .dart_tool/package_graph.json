@@ -1,0 +1,14 @@
+{
+  "roots": [
+    "factory_method"
+  ],
+  "packages": [
+    {
+      "name": "factory_method",
+      "version": "1.0.0",
+      "dependencies": [],
+      "devDependencies": []
+    }
+  ],
+  "configVersion": 1
+}
