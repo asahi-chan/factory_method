@@ -16,6 +16,13 @@ class Ship implements Transport {
   }
 }
 
+class Airplane implements Transport {
+  @override
+  void deliver() {
+    print("空路で配送を開始します。");
+  }
+}
+
 abstract class Logistics {
   Transport createTransport();
 
@@ -39,14 +46,22 @@ class SeaLogistics extends Logistics {
   }
 }
 
+class SkyLogistics extends Logistics {
+  @override
+  Transport createTransport() {
+    return Airplane();
+  }
+}
+
 void main() {
   List destinations = [
     {"id": 1, "prefecture": "Nagano", "route": "road"},
-    {"id": 2, "prefecture": "Okinawa", "route": "sea"},
-    {"id": 3, "prefecture": "Aichi", "route": "road"}
+    {"id": 2, "prefecture": "Kochi", "route": "sea"},
+    {"id": 3, "prefecture": "Aichi", "route": "road"},
+    {"id": 4, "prefecture": "Okinawa", "route": "sky"},
   ];
 
-  int id = 3;
+  int id = 4;
   String destination = destinations.firstWhere((item) => item["id"] == id,
       orElse: () => {})["route"] as String;
 
@@ -57,6 +72,10 @@ void main() {
       break;
     case "sea":
       Logistics logistics = SeaLogistics();
+      logistics.startDelivery();
+      break;
+    case "sky":
+      Logistics logistics = SkyLogistics();
       logistics.startDelivery();
       break;
     default:

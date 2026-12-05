@@ -16,6 +16,13 @@ class Ship implements Transport {
   }
 }
 
+class Airplane implements Transport {
+  @override
+  void deliver() {
+    print("空路で配送を開始します。");
+  }
+}
+
 class Logistics {
   void startDelivery(String route) {
     switch (route) {
@@ -25,6 +32,9 @@ class Logistics {
       case ("sea"):
         Ship ship = Ship();
         ship.deliver();
+      case ("sky"):
+        Airplane airplane = Airplane();
+        airplane.deliver();
       default:
         print("エラー");
     }
@@ -34,11 +44,12 @@ class Logistics {
 void main() {
   List destinations = [
     {"id": 1, "prefecture": "Nagano", "route": "road"},
-    {"id": 2, "prefecture": "Okinawa", "route": "sea"},
-    {"id": 3, "prefecture": "Aichi", "route": "road"}
+    {"id": 2, "prefecture": "Kochi", "route": "sea"},
+    {"id": 3, "prefecture": "Aichi", "route": "road"},
+    {"id": 4, "prefecture": "Okinawa", "route": "sky"},
   ];
 
-  int id = 3;
+  int id = 4;
   String destination = destinations.firstWhere((item) => item["id"] == id,
       orElse: () => {})["route"] as String;
 
