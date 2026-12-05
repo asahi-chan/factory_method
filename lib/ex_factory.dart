@@ -26,7 +26,8 @@ class Airplane implements Transport {
 abstract class Logistics {
   Transport createTransport();
 
-  void startDelivery() {
+  void startDelivery(String destination) {
+    print("目的地：${destination}");
     Transport t = createTransport();
     t.deliver();
   }
@@ -61,22 +62,22 @@ void main() {
     {"id": 4, "prefecture": "Okinawa", "route": "sky"},
   ];
 
-  int id = 4;
-  String destination = destinations.firstWhere((item) => item["id"] == id,
-      orElse: () => {})["route"] as String;
+  int id = 3;
+  Map destination =
+      destinations.firstWhere((item) => item["id"] == id, orElse: () => {});
 
-  switch (destination) {
+  switch (destination["route"]) {
     case "road":
       Logistics logistics = RoadLogistics();
-      logistics.startDelivery();
+      logistics.startDelivery(destination["prefecture"]);
       break;
     case "sea":
       Logistics logistics = SeaLogistics();
-      logistics.startDelivery();
+      logistics.startDelivery(destination["prefecture"]);
       break;
     case "sky":
       Logistics logistics = SkyLogistics();
-      logistics.startDelivery();
+      logistics.startDelivery(destination["prefecture"]);
       break;
     default:
       print("Unknown");
