@@ -44,30 +44,30 @@ class Destination {
   Destination(this.id, this.prefecture, this.route);
 }
 
-class Logistics {
-  late Transport t;
-  Future<void> startDelivery(Destination destination) async {
-    print("目的地：${destination.prefecture}");
-    switch (destination.route) {
-      case "road":
-        t = Truck();
-      case "sea":
-        t = Ship();
-      case "sky":
-        t = Airplane();
-      default:
-        print("エラー");
-    }
-    print("安全確認をしました");
-    await t.deliver();
+Future<Transport?> startDelivery(Destination destination) async {
+  print("目的地：${destination.prefecture}");
+  Transport t;
+  switch (destination.route) {
+    case "road":
+      t = Truck();
+    case "sea":
+      t = Ship();
+    case "sky":
+      t = Airplane();
+    default:
+      print("エラー");
+      return null;
   }
+  print("安全確認をしました");
+  await t.deliver();
+  return t;
+}
 
-  void verificate() {
-    if (t.obtainPermission() == "keyword") {
-      print("進入を許可します");
-    } else {
-      print("進入禁止");
-    }
+void verificate(Transport t) {
+  if (t.obtainPermission() == "keyword") {
+    print("進入を許可します");
+  } else {
+    print("進入禁止");
   }
 }
 
@@ -82,7 +82,8 @@ Future<void> main() async {
   int id = 4;
   Destination destination = destinations.where((item) => item.id == id).first;
 
-  Logistics logistics = Logistics();
-  await logistics.startDelivery(destination);
-  logistics.verificate();
+  Transport? transport = await startDelivery(destination);
+  if (transport != null) {
+    verificate(transport);
+  }
 }

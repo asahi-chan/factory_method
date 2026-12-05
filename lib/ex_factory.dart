@@ -48,10 +48,14 @@ abstract class Logistics {
   }
 
   void verificate() {
-    if (t.obtainPermission() == "keyword") {
-      print("進入を許可します");
-    } else {
-      print("進入禁止");
+    try {
+      if (t.obtainPermission() == "keyword") {
+        print("進入を許可します");
+      } else {
+        print("進入禁止");
+      }
+    } catch (e) {
+      print("配送機材がゲートの前にいません！");
     }
   }
 }
