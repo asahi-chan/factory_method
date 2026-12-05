@@ -77,20 +77,27 @@ class SkyLogistics extends Logistics {
   }
 }
 
+class Destination {
+  final int id;
+  final String prefecture;
+  final String route;
+
+  Destination(this.id, this.prefecture, this.route);
+}
+
 Future<void> main() async {
-  List destinations = [
-    {"id": 1, "prefecture": "Nagano", "route": "road"},
-    {"id": 2, "prefecture": "Kochi", "route": "sea"},
-    {"id": 3, "prefecture": "Aichi", "route": "road"},
-    {"id": 4, "prefecture": "Okinawa", "route": "sky"},
+  List<Destination> destinations = [
+    Destination(1, "Nagano", "road"),
+    Destination(2, "Kochi", "sea"),
+    Destination(3, "Aichi", "road"),
+    Destination(4, "Okinawa", "sky"),
   ];
 
   int id = 3;
-  Map destination =
-      destinations.firstWhere((item) => item["id"] == id, orElse: () => {});
+  Destination destination = destinations.where((item) => item.id == id).first;
 
   Logistics logistics;
-  switch (destination["route"]) {
+  switch (destination.route) {
     case "road":
       logistics = RoadLogistics();
     case "sea":
@@ -101,6 +108,6 @@ Future<void> main() async {
       print("Unknown");
       return;
   }
-  await logistics.startDelivery(destination["prefecture"]);
+  await logistics.startDelivery(destination.prefecture);
   logistics.verificate();
 }

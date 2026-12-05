@@ -36,11 +36,19 @@ class Airplane extends Transport {
   }
 }
 
+class Destination {
+  final int id;
+  final String prefecture;
+  final String route;
+
+  Destination(this.id, this.prefecture, this.route);
+}
+
 class Logistics {
   late Transport t;
-  Future<void> startDelivery(Map destination) async {
-    print("目的地：${destination["prefecture"]}");
-    switch (destination["route"]) {
+  Future<void> startDelivery(Destination destination) async {
+    print("目的地：${destination.prefecture}");
+    switch (destination.route) {
       case "road":
         t = Truck();
       case "sea":
@@ -64,16 +72,15 @@ class Logistics {
 }
 
 Future<void> main() async {
-  List destinations = [
-    {"id": 1, "prefecture": "Nagano", "route": "road"},
-    {"id": 2, "prefecture": "Kochi", "route": "sea"},
-    {"id": 3, "prefecture": "Aichi", "route": "road"},
-    {"id": 4, "prefecture": "Okinawa", "route": "sky"},
+  List<Destination> destinations = [
+    Destination(1, "Nagano", "road"),
+    Destination(2, "Kochi", "sea"),
+    Destination(3, "Aichi", "road"),
+    Destination(4, "Okinawa", "sky"),
   ];
 
   int id = 4;
-  Map destination =
-      destinations.firstWhere((item) => item["id"] == id, orElse: () => {});
+  Destination destination = destinations.where((item) => item.id == id).first;
 
   Logistics logistics = Logistics();
   await logistics.startDelivery(destination);
