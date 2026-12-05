@@ -1,35 +1,58 @@
 abstract class Transport {
-  void deliver();
+  Future<void> deliver();
+
+  String obtainPermission() {
+    return "keyword";
+  }
 }
 
-class Truck implements Transport {
+class Truck extends Transport {
   @override
-  void deliver() {
+  Future<void> deliver() async {
     print("陸路で配送を開始します。");
+    print("配達中...");
+    await Future.delayed(Duration(seconds: 2));
+    print("配送先に到着しました");
   }
 }
 
-class Ship implements Transport {
+class Ship extends Transport {
   @override
-  void deliver() {
+  Future<void> deliver() async {
     print("海路で配送を開始します。");
+    print("配達中...");
+    await Future.delayed(Duration(seconds: 3));
+    print("配送先に到着しました");
   }
 }
 
-class Airplane implements Transport {
+class Airplane extends Transport {
   @override
-  void deliver() {
+  Future<void> deliver() async {
     print("空路で配送を開始します。");
+    print("配達中...");
+    await Future.delayed(Duration(seconds: 4));
+    print("配送先に到着しました");
   }
 }
 
 abstract class Logistics {
   Transport createTransport();
+  late Transport t;
 
-  void startDelivery(String destination) {
+  Future<void> startDelivery(String destination) async {
     print("目的地：${destination}");
-    Transport t = createTransport();
-    t.deliver();
+    t = createTransport();
+    print("安全確認をしました");
+    await t.deliver();
+  }
+
+  void verificate() {
+    if (t.obtainPermission() == "keyword") {
+      print("進入を許可します");
+    } else {
+      print("進入禁止");
+    }
   }
 }
 
@@ -54,7 +77,7 @@ class SkyLogistics extends Logistics {
   }
 }
 
-void main() {
+Future<void> main() async {
   List destinations = [
     {"id": 1, "prefecture": "Nagano", "route": "road"},
     {"id": 2, "prefecture": "Kochi", "route": "sea"},
@@ -66,20 +89,18 @@ void main() {
   Map destination =
       destinations.firstWhere((item) => item["id"] == id, orElse: () => {});
 
+  Logistics logistics;
   switch (destination["route"]) {
     case "road":
-      Logistics logistics = RoadLogistics();
-      logistics.startDelivery(destination["prefecture"]);
-      break;
+      logistics = RoadLogistics();
     case "sea":
-      Logistics logistics = SeaLogistics();
-      logistics.startDelivery(destination["prefecture"]);
-      break;
+      logistics = SeaLogistics();
     case "sky":
-      Logistics logistics = SkyLogistics();
-      logistics.startDelivery(destination["prefecture"]);
-      break;
+      logistics = SkyLogistics();
     default:
       print("Unknown");
+      return;
   }
+  await logistics.startDelivery(destination["prefecture"]);
+  logistics.verificate();
 }
